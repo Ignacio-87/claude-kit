@@ -79,18 +79,24 @@ else
 fi
 
 # --- secciones de CLAUDE.md por stack ---
-if [ ${#STACKS[@]} -gt 0 ] 2>/dev/null; then
-  echo
-  echo "Secciones para pegar en CLAUDE.md:"
-  for s in ${STACKS+"${STACKS[@]}"}; do
-    echo "  $KIT/stacks/$s/CLAUDE.section.md"
-  done
-fi
+# Idempotente vía los marcadores <!-- claude-kit:<stack> -->.
+for s in ${STACKS+"${STACKS[@]}"}; do
+  section="$KIT/stacks/$s/CLAUDE.section.md"
+  [ -f "$section" ] || continue
+  if grep -q "claude-kit:$s" "$TARGET/CLAUDE.md" 2>/dev/null; then
+    echo "CLAUDE.md: sección '$s' ya presente"
+  else
+    printf '\n' >> "$TARGET/CLAUDE.md"
+    cat "$section" >> "$TARGET/CLAUDE.md"
+    echo "CLAUDE.md: sección '$s' agregada"
+  fi
+done
 
 echo
 echo "Listo: $copied archivos copiados, $skipped ya existían."
 echo
 echo "Siguientes pasos:"
 echo "  1. Completá los <placeholders> y TODO de $TARGET/CLAUDE.md"
+echo "     (las secciones de stack ya están agregadas al final)"
 echo "  2. Ajustá los comandos permitidos en $TARGET/.claude/settings.json"
 echo "  3. Abrí Claude Code ahí y corré /help para ver los skills"

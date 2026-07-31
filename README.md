@@ -2,11 +2,30 @@
 
 Scaffolding de configuración de Claude Code: skills, agents, hooks y un `CLAUDE.md` base, listos para copiar a cualquier proyecto.
 
+## Instalar
+
+**Sin clonar** — parado en el directorio del proyecto:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Ignacio-87/claude-kit/master/bootstrap.sh | bash -s -- --stack nestjs --stack react
+```
+
+Clona el kit a un temporal, instala y limpia. Si preferís leer el script antes de correrlo (razonable para cualquier `curl | bash`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Ignacio-87/claude-kit/master/bootstrap.sh -o /tmp/bootstrap.sh
+less /tmp/bootstrap.sh && bash /tmp/bootstrap.sh --stack react
+```
+
+**Con el repo clonado:**
+
 ```bash
 ./install.sh ~/repositories/mi-proyecto --stack nestjs --stack react
 ```
 
-Idempotente: no pisa nada que ya exista (usá `--force` si querés sobreescribir).
+Ambos son idempotentes: no pisan nada que ya exista. Para actualizar un proyecto a la última versión del kit, volvé a correrlo con `--force`.
+
+Opciones: `--stack <nombre>` (repetible), `--force`, `--ref <branch|tag>` (solo bootstrap).
 
 ---
 
@@ -70,7 +89,8 @@ Corren en su propio contexto, no consumen el de tu sesión.
 
 ```
 claude-kit/
-├── install.sh
+├── bootstrap.sh       # instala desde GitHub, sin clonar
+├── install.sh         # instala desde un clon local
 ├── template/          # se copia a todos los proyectos
 │   ├── CLAUDE.md
 │   ├── gitignore.snippet
@@ -87,10 +107,9 @@ claude-kit/
 
 ## Después de instalar
 
-1. Completá los `<placeholders>` y `TODO` de `CLAUDE.md`
-2. Pegá las secciones de `stacks/*/CLAUDE.section.md` que apliquen
-3. Ajustá los comandos permitidos en `.claude/settings.json`
-4. Confirmá que el `.gitignore` **no** tenga `.claude` a secas — eso ignoraría los skills y hooks que querés commitear
+1. Completá los `<placeholders>` y `TODO` de `CLAUDE.md` — las secciones de stack ya vienen agregadas al final
+2. Ajustá los comandos permitidos en `.claude/settings.json`
+3. Confirmá que el `.gitignore` **no** tenga `.claude` a secas — eso ignoraría los skills y hooks que querés commitear
 
 ## Mantenimiento
 
