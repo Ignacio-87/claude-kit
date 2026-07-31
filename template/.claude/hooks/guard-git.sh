@@ -17,6 +17,12 @@ fi
 
 # --- git commit sobre la branch principal ---
 if printf '%s' "$cmd" | grep -Eq '(^|[;&|]|\s)git\s+(-[^ ]+\s+)*commit(\s|$)'; then
+  # Repo recién inicializado: el primer commit va a la branch principal por definición,
+  # no hay nada que proteger todavía.
+  if ! git rev-parse --verify HEAD >/dev/null 2>&1; then
+    exit 0
+  fi
+
   branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")
   case "$branch" in
     main|master)
